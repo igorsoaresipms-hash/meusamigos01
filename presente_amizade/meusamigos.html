@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amizade</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff5f6d, #ffc371);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transition: background 0.8s ease;
+    }
+
+    .overlay {
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      padding: 30px 25px;
+      border-radius: 18px;
+      max-width: 90%;
+      width: 420px;
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    button {
+      padding: 14px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 18px;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    input {
+      padding: 14px;
+      font-size: 16px;
+      width: 100%;
+      border-radius: 30px;
+      border: none;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    #assinatura {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Tela inicial -->
+  <div class="overlay" id="tela1">
+    <h1>💖 Amizade</h1>
+    <p>
+      Feito com muito amor e carinho<br>
+      para agradecer a sua amizade
+    </p>
+    <button onclick="proximo()">Começar</button>
+  </div>
+
+  <!-- Tela nome -->
+  <div class="overlay" id="tela2" style="display:none">
+    <p>Coloque seu primeiro nome ✨</p>
+    <input id="nome" placeholder="Digite seu nome"/>
+    <button onclick="mostrar()">Ver mensagem</button>
+  </div>
+
+  <!-- Tela mensagem -->
+  <div class="overlay" id="tela3" style="display:none">
+  <p id="mensagem"></p>
+  <p id="assinatura">Feito com carinho por Igor Thomaz ❤️</p>
+  <button onclick="irFinal()">Próximo</button>
+</div>
+
+
+<div class="overlay" id="tela4" style="display:none">
+ <h1>Nossa música</h1>
+ <p>
+   É se dar sem esperar nada em troca dessa união<br>
+   é ter alguém pra contar na indecisão<br>
+   nuca se desesperar sempre ali para estender a mão<br>
+   maior valor não há é feito irmão<br>
+  </p>
+ </div>
+
+  <script>
+    const dados = {
+      isabelle: {
+        texto: "Irmã, quero agradecer a sua amizade. Sou muito grato por ter você na minha vida. Admiro sua personalidade e o jeito que enfrenta esse mundo complicado. Mesmo sendo mais nova, aprendi muito com você. Obrigado por cada momento. Te amo muito, maninha. NOISS SEMPRE ❤️",
+        imagem: "isabelle.jpg"
+      },
+      milena: {
+        texto: "Mileninha, minha princesa. Te amo muito, mesmo você enchendo meu saco na maioria das vezes 😂 Sou grato a Deus pela nossa amizade. Pode contar comigo pra tudo nessa vida, minha parceira ❤️",
+        imagem: "milena.jpg"
+      },
+      steffany: {
+        texto: "Preta, obrigado por tudo que você fez na minha vida. Admiro sua inteligência e força. Que nossa amizade nunca se diminua. Amo muito você ❤️",
+        imagem: "steffany.jpg"
+      },
+      ana: {
+        texto: "Meu amor, 13 anos de amizade né? Obrigado por tudo. Te amo muito e quero sempre o melhor pra você. Nossa amizade é pra vida toda ❤️",
+        imagem: "ana.jpg"
+      },
+      mauricio: {
+        texto: "Irmão do fut, você sempre esteve comigo. Nunca vou esquecer tudo que fez por mim. Quando a chave virar, você vai estar comigo. Te amo, irmão ❤️",
+        imagem: "mauricio.jpg"
+      },
+      amailson: {
+        texto: "Irmão branco, você não faz ideia do quanto já me ajudou. Continue sendo você que o trem entra no trilho. Tô contigo sempre. Te amo ❤️",
+        imagem: "amailson.jpg"
+      }
+    };
+
+    function proximo() {
+      tela1.style.display = "none";
+      tela2.style.display = "block";
+    }
+
+    function mostrar() {
+      const nome = document.getElementById("nome").value.toLowerCase();
+
+      if (!dados[nome]) {
+        alert("Nome não encontrado 😅");
+        return;
+      }
+
+      document.body.style.backgroundImage =
+        `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url(${dados[nome].imagem})`;
+
+      document.body.style.backgroundRepeat = "no-repeat";
+      document.body.style.backgroundSize = "contain";
+      document.body.style.backgroundPosition = "center center";
+      document.body.style.backgroundColor = "#000";
+
+      document.getElementById("mensagem").innerText = dados[nome].texto;
+
+      tela2.style.display = "none";
+      tela3.style.display = "block";
+
+    }
+     
+      function irFinal() {
+      tela3.style.display = "none";
+      tela4.style.display = "block";
+
+   }
+
+     </script>
+
+</body>
+</html>
